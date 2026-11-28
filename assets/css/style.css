@@ -1675,6 +1675,64 @@ main {
   border-top: 2px dotted #b9a98a;
 }
 
+/* Previous / next session links. The first session has no previous link and
+   the newest has no next link, so a missing link is left out entirely rather
+   than rendered disabled; the remaining link keeps its own side of the row. */
+.session-nav {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.session-nav__link {
+  display: block;
+  padding: 0.55rem 0.9rem 0.7rem;
+  background: #fff3d6;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.session-nav__link:hover,
+.session-nav__link:focus-visible {
+  background: var(--yellow);
+}
+
+.session-nav__dir {
+  display: block;
+  color: #5b1b6b;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.session-nav__title {
+  display: block;
+  color: #2a1048;
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.session-nav__date {
+  display: block;
+  color: #4a3b5e;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 720px) {
+  .session-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .session-nav__link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
 /* --------------------------------------------------------------------------
    PBN deal diagrams
    -------------------------------------------------------------------------- */
@@ -4135,6 +4193,10 @@ main {
   body.session-page .session .panel__body {
     padding: 0;
     background: #fff;
+  }
+
+  body.session-page .session-nav {
+    display: none;
   }
 
   body.session-page .session h1,
