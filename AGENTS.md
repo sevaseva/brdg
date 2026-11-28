@@ -122,6 +122,12 @@ title itself is the link, so there is one name and one tab stop per card. Sessio
 canonicalized for old links and search, but the study hall does not list them. The list is plain
 Liquid, not a collection document, so it needs no per-session edit.
 
+Every session page ends with previous and next links, built by `_layouts/session.html` from
+`site.sessions` sorted by `session`, so publishing a session needs no edit to the layout or to its
+neighbors. The first session has no previous link and the newest session has no next link; a missing
+link is left out entirely rather than rendered as a disabled control, and the link that does exist
+keeps its own side of the row on wide screens. Both links point at the short `/study/N/` address.
+
 The bidding system is deliberately off that ladder. `bidding/sayc.html` (`/bidding/sayc/`) holds the
 two ACBL SAYC booklets — one laid out for Letter paper, one for printing as a booklet — and is where
 the club's own system notes can grow. `bidding/index.html` (`/bidding/`) is a deliberately short,
