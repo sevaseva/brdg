@@ -13,6 +13,15 @@ The page is at `/night-hikes/` and has three layers:
 3. **Looking Ahead** — meteor showers, eclipses, conjunctions, dark-of-moon dates, satellites, and
    the club's curiosities.
 
+## Anchors
+
+Every card in the almanac carries its night's date as the element `id`, so the card for November 29,
+2026 sits at `/night-hikes/#2026-11-29`. Tonight's card also answers to `#tonight`, and the date
+line inside it answers to `#today`; a card for tomorrow answers to `#tomorrow`. The aliases exist
+only while that card is on the page: if tonight or tomorrow is not a good night for hiking, the page
+has no such anchor and a link to it simply stays at the top. The cards are drawn in the browser, so
+`night-hikes.js` scrolls to the fragment again once the almanac is rendered.
+
 ## Build and deployment
 
 - The GitHub Actions workflow regenerates the 90-day almanac, the sky-steadiness forecast, and the

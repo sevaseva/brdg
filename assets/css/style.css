@@ -899,6 +899,14 @@ main {
   gap: 1rem;
 }
 
+/* Fragment links (#tonight, #today, #tomorrow, #2026-11-29) land on a card, so
+   leave a little air above the target instead of pinning it to the edge. */
+.night-hike,
+.night-hike__kicker,
+.night-hike__kicker time {
+  scroll-margin-top: 1rem;
+}
+
 .night-hike {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

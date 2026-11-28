@@ -778,9 +778,11 @@
   }
 
   function createCard(event, index, timeZone, today) {
+    const tomorrow = addDaysToDateString(today, 1);
     const article = document.createElement('article');
     article.className = 'night-hike';
     article.dataset.date = event.date;
+    article.id = event.date;
 
     const titleId = `night-hike-${index + 1}-title`;
     article.setAttribute('aria-labelledby', titleId);
@@ -801,7 +803,11 @@
     kicker.append(date);
 
     if (event.date === today) {
+      kicker.id = 'tonight';
+      date.id = 'today';
       kicker.append(' ', createBadge('Tonight', 'tonight'));
+    } else if (event.date === tomorrow) {
+      kicker.id = 'tomorrow';
     }
 
     const reasons = Array.isArray(event.reasons) ? event.reasons : [];
@@ -1041,6 +1047,18 @@
     root.append(box);
   }
 
+  // The cards are drawn after the JSON loads, so a fragment pointing at one of
+  // them (#tonight, #today, #tomorrow, #2026-11-29) has no target when the
+  // browser first looks for it. Scroll to it once the almanac exists.
+  function scrollToHash() {
+    const id = window.location.hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
+
+    if (target) {
+      target.scrollIntoView();
+    }
+  }
+
   function render(data) {
     const timeZone = (data.location && data.location.timezone) || defaultTimeZone;
     const today = localDateString(new Date(), timeZone);
@@ -1147,6 +1165,8 @@
       }
 
       root.append(weatherNote);
+
+      scrollToHash();
 
       refreshWeather(data, shown, timeZone);
     }
