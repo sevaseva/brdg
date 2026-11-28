@@ -2,14 +2,10 @@
 layout: default
 ---
 
-{% assign session = site.sessions | where: 'session', page.session | first %}
 {% assign sessions = site.sessions | sort: 'session' %}
-{% assign previous_session = nil %}
-{% assign next_session = nil %}
-{% for entry in sessions %}
-  {% if entry.session < page.session %}{% assign previous_session = entry %}{% endif %}
-  {% if entry.session > page.session %}{% assign next_session = entry %}{% break %}{% endif %}
-{% endfor %}
+{% assign session = sessions | where: 'session', page.session | first %}
+{% assign previous_session = sessions | where_exp: 'entry', 'entry.session < page.session' | last %}
+{% assign next_session = sessions | where_exp: 'entry', 'entry.session > page.session' | first %}
 {% if session %}
 {% assign session_body = session.content | markdownify %}
 {% assign session_body = session_body | replace: '♥', '<span class="suit suit--red">♥</span>' %}
@@ -44,20 +40,14 @@ layout: default
 {% if previous_session or next_session %}
 <nav class="session-nav" aria-label="Previous and next sessions">
   {% if previous_session %}
-  <a
-    class="session-nav__link session-nav__link--prev"
-    href="{{ '/study/' | append: previous_session.session | append: '/' | relative_url }}"
-  >
+  <a class="session-nav__link session-nav__link--prev" href="{{ '/study/' | append: previous_session.session | append: '/' | relative_url }}">
     <span class="session-nav__dir"><span aria-hidden="true">←</span> Previous</span>
     <span class="session-nav__title">{{ previous_session.title }}</span>
     <span class="session-nav__date">{{ previous_session.date | date: '%B %-d, %Y' }}</span>
   </a>
   {% endif %}
   {% if next_session %}
-  <a
-    class="session-nav__link session-nav__link--next"
-    href="{{ '/study/' | append: next_session.session | append: '/' | relative_url }}"
-  >
+  <a class="session-nav__link session-nav__link--next" href="{{ '/study/' | append: next_session.session | append: '/' | relative_url }}">
     <span class="session-nav__dir">Next <span aria-hidden="true">→</span></span>
     <span class="session-nav__title">{{ next_session.title }}</span>
     <span class="session-nav__date">{{ next_session.date | date: '%B %-d, %Y' }}</span>
