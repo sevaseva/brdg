@@ -1032,6 +1032,10 @@ main {
   color: #fff;
 }
 
+.badge--tomorrow {
+  background: var(--pink);
+}
+
 .night-hike__summary {
   margin: 0 0 0.6rem !important;
 }

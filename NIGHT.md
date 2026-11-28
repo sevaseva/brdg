@@ -17,10 +17,11 @@ The page is at `/night-hikes/` and has three layers:
 
 Every card in the almanac carries its night's date as the element `id`, so the card for November 29,
 2026 sits at `/night-hikes/#2026-11-29`. Tonight's card also answers to `#tonight`, and the date
-line inside it answers to `#today`; a card for tomorrow answers to `#tomorrow`. The aliases exist
-only while that card is on the page: if tonight or tomorrow is not a good night for hiking, the page
-has no such anchor and a link to it simply stays at the top. The cards are drawn in the browser, so
-`night-hikes.js` scrolls to the fragment again once the almanac is rendered.
+line inside it answers to `#today`; a card for tomorrow answers to `#tomorrow`. The same check puts
+a **Tonight** or **Tomorrow** badge on that date line. The aliases exist only while that card is on
+the page: if tonight or tomorrow is not a good night for hiking, the page has no such anchor and a
+link to it simply stays at the top. The cards are drawn in the browser, so `night-hikes.js` scrolls
+to the fragment again once the almanac is rendered.
 
 ## Build and deployment
 

@@ -808,6 +808,7 @@
       kicker.append(' ', createBadge('Tonight', 'tonight'));
     } else if (event.date === tomorrow) {
       kicker.id = 'tomorrow';
+      kicker.append(' ', createBadge('Tomorrow', 'tomorrow'));
     }
 
     const reasons = Array.isArray(event.reasons) ? event.reasons : [];
