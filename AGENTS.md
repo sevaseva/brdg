@@ -113,14 +113,21 @@ explicit `canonical:` in front matter still wins), and builds the absolute URL w
 `_config.yml`, which must stay in step with the `CNAME` file.
 
 `study/index.html` (permanent URL `/study/`) is the study hall: one column of learning material,
-newest first. It loops over `site.sessions` sorted newest-first, so the latest session is at the
-top, and puts the prep page `study/prep.html` (`/study/prep/`) at the bottom. That ordering is
-deliberate: read down from the top for a refresher, or start at the bottom and work up to go through
-everything from the beginning. Each card is a date, a title, and one line about the session; the
-title itself is the link, so there is one name and one tab stop per card. Sessions link their short
-`/study/N/` address only. The dated `/study/YYYY-MM-DD/` addresses are still published and
-canonicalized for old links and search, but the study hall does not list them. The list is plain
-Liquid, not a collection document, so it needs no per-session edit.
+newest first. It loops over `site.sessions` sorted by the `session` number, newest first, so the
+latest session is at the top, and puts the prep page `study/prep.html` (`/study/prep/`) at the
+bottom. That ordering is deliberate: read down from the top for a refresher, or start at the bottom
+and work up to go through everything from the beginning. Each card is a date, a title, and one line
+about the session; the title itself is the link, so there is one name and one tab stop per card.
+Sessions link their short `/study/N/` address only. The dated `/study/YYYY-MM-DD/` addresses are
+still published and canonicalized for old links and search, but the study hall does not list them.
+The list is plain Liquid, not a collection document, so it needs no per-session edit.
+
+The `session` number is the ladder: the study hall and the previous/next links both order by it, so
+the site cannot disagree with itself about which session comes first. `date` is display data only,
+and it must still increase with the number; a session dated out of order shows up as an
+out-of-sequence date on the study hall, not as a broken ladder. A document needs an explicit `date:`
+in its front matter, because Jekyll does not read the date from a collection file name (a document
+without one would be dated at build time).
 
 Every session page ends with previous and next links, built by `_layouts/session.html` from
 `site.sessions` sorted by `session`, so publishing a session needs no edit to the layout or to its

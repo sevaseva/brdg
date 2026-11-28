@@ -4195,6 +4195,10 @@ main {
     background: #fff;
   }
 
+  body.session-page .session-nav {
+    display: none;
+  }
+
   body.session-page .session h1,
   body.session-page .session h2,
   body.session-page .session h3 {
