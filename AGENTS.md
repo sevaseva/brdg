@@ -45,10 +45,12 @@ panels, the live conditions, the Milky Way rules, and how the forecasts and esti
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `_config.yml`                   | Jekyll configuration; excludes repo-only files from the published site.                                                                 |
 | `_layouts/default.html`         | Shared page shell: banner, masthead, navigation, ticker, footer.                                                                        |
+| `_layouts/plain.html`           | Minimal standalone shell: no site chrome, optional per-page `page_style`, loads only analytics.                                         |
 | `_layouts/session.html`         | Renders one session's notes from the `_sessions` collection.                                                                            |
 | `_layouts/redirect.html`        | Minimal moved-page shell: canonical link, instant redirect, and a fallback link.                                                        |
 | `_sessions/`                    | Session notes as Markdown, one `YYYY-MM-DD.md` file per session.                                                                        |
 | `study/`                        | The study hall at `/study/`, prep at `/study/prep/`, and thin pages that expose a session at `/study/N/` and `/study/YYYY-MM-DD/`.      |
+| `study/distr.html`              | Suit Distributions reference at `/study/distr/`: suit-split odds by number of missing cards.                                            |
 | `s/`                            | Redirect stubs that keep the old `/s/`, `/s/prep/`, `/s/N/`, and `/s/YYYY-MM-DD/` URLs working.                                         |
 | `bidding/`                      | Bidding landing page at `/bidding/` and the SAYC reference page at `/bidding/sayc/`.                                                    |
 | `index.html`                    | The homepage content.                                                                                                                   |
@@ -406,6 +408,8 @@ detail. When in doubt about a number or a rule, the study pages win.
   reduced-motion support, and readable contrast.
 - Write in American English, including in code comments and generated copy: _organize_, _color_,
   _center_, _favorite_, _memorize_, _analyze_, and "card deck" rather than "card pack".
+- Keep Markdown lines at 100 characters or fewer. Lines containing HTML tags may run longer when
+  breaking the tag would hurt readability.
 - Preserve the retro aesthetic, but do not sacrifice readability on mobile.
 
 ## Git
