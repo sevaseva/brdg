@@ -340,6 +340,7 @@ img {
 
 main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.25rem;
 }
@@ -4333,21 +4334,19 @@ main {
     break-inside: avoid;
   }
 
-  /* Session notes print as just the notes: no site header, no site footer, and
-     no panel chrome. */
-  body.session-page .topbar,
-  body.session-page .site-header,
-  body.session-page .site-footer,
-  body.session-page .skip-link {
+  /* Session notes and the suit reference print as bare content: no site
+     chrome, no panel frame, and no navigation. */
+  body:is(.session-page, .distr-page)
+    :is(.topbar, .site-header, .site-footer, .skip-link, .session-nav, .signoff, .panel__buttons) {
     display: none;
   }
 
-  body.session-page main {
+  body:is(.session-page, .distr-page) main {
     display: block;
     padding: 0;
   }
 
-  body.session-page .page {
+  body:is(.session-page, .distr-page) .page {
     left: 0;
     width: 100%;
     margin: 0;
@@ -4355,20 +4354,17 @@ main {
     box-shadow: none;
   }
 
-  body.session-page .session {
+  body:is(.session-page, .distr-page) .panel {
     break-inside: auto;
     border: 0;
     box-shadow: none;
     background: #fff;
+    color: #000;
   }
 
-  body.session-page .session .panel__body {
+  body:is(.session-page, .distr-page) .panel__body {
     padding: 0;
     background: #fff;
-  }
-
-  body.session-page .session-nav {
-    display: none;
   }
 
   body.session-page .session h1,
@@ -4539,6 +4535,41 @@ main {
 
   body.session-page .session-comments-orphans__intro {
     color: #000;
+  }
+
+  /* Suit distributions print as a flat reference sheet: the table becomes
+     black on white, with no opacity fades or colored cell backgrounds. */
+  body.distr-page .panel__title {
+    padding: 0 0 0.35rem;
+    background: none;
+    color: #000;
+  }
+
+  body.distr-page :is(.dist-table__missing, .dist-table__pct) {
+    color: #000;
+  }
+
+  .dist-table-wrap {
+    overflow: visible;
+    border-color: #000;
+    box-shadow: none;
+  }
+
+  .dist-table {
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+
+  body.distr-page .dist-table :is(th, td) {
+    padding: 0.35rem 0.45rem;
+    background: #fff !important;
+    border-color: #000;
+    color: #000;
+    opacity: 1;
+  }
+
+  .dist-table tr {
+    break-inside: avoid;
   }
 }
 
