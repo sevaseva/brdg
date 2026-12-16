@@ -1626,6 +1626,25 @@ main {
   margin-bottom: 0;
 }
 
+.session-note {
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  background: #fff9df;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--orange);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.session-note > :last-child {
+  margin-bottom: 0;
+}
+
+.session-note h3 {
+  margin-top: 0;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px dotted #b9a98a;
+}
+
 .session table {
   width: 100%;
   border-collapse: collapse;
@@ -1734,7 +1753,95 @@ main {
   font-size: 0.85rem;
 }
 
+/* Suit-play exercises: dummy sits above declarer in each problem. Wide
+   viewports show two problems side by side; narrow ones stack them. */
+.session .suit-exercises {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.session .suit-exercises .suit-exercise {
+  margin-top: 0;
+}
+
+.suit-exercise {
+  padding: 0.85rem 1rem 0.9rem;
+  background: #fff3d6;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.suit-exercise__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dotted #b9a98a;
+}
+
+.session .suit-exercise__title {
+  margin: 0;
+  color: #5b1b6b;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.suit-exercise__need,
+.suit-exercise__seat {
+  color: #4a3b5e;
+  font-family: var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.suit-exercise__need {
+  font-size: 0.78rem;
+}
+
+.suit-exercise__hand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+}
+
+.suit-exercise__hand + .suit-exercise__hand {
+  border-top: 1px dashed #d9c9a8;
+}
+
+.suit-exercise__seat {
+  font-size: 0.72rem;
+}
+
+.suit-exercise__cards {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.suit-exercise__suit {
+  margin-right: 0.15em;
+  font-size: 1.25em;
+}
+
 @media (min-width: 720px) {
+  .session .suit-exercises {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .session-nav {
     grid-template-columns: 1fr 1fr;
   }
