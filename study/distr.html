@@ -1,0 +1,247 @@
+---
+layout: default
+title: Suit Distributions | Cobb Bridge Club
+description: How the odds of suit splits work out when you are missing cards — the full suit distribution table, organized by number of cards missing.
+permalink: /study/distr/
+---
+
+<section class="panel" aria-labelledby="distr-title">
+  <div class="panel__title">
+    <h2 id="distr-title">★ Suit Distributions</h2>
+    <span class="panel__buttons" aria-hidden="true"
+      ><span>_</span><span>□</span><span>×</span></span
+    >
+  </div>
+  <div class="panel__body">
+    <p class="lead">
+      When our side is missing N cards in a suit, these are the odds of how those cards split between the other two hands.
+    </p>
+    <p class="small">
+      These are the a priori odds — they assume we know nothing about the deal from the
+      bidding or the play. We rarely know nothing at all, but these probabilities are still
+      a helpful reference point.
+    </p>
+    <div class="dist-table-wrap" role="region" aria-label="Suit distribution probabilities" tabindex="0">
+      <table class="dist-table">
+        <caption class="visually-hidden">
+          Probability of each split of the defenders' cards, by number of cards missing
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Missing cards</th>
+            <th scope="col">Most likely</th>
+            <th scope="col">2nd likeliest</th>
+            <th scope="col">3rd likeliest</th>
+            <th scope="col">4th likeliest</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="--r: 4">
+            <th scope="row">
+              <span class="dist-table__missing">2 cards</span>
+            </th>
+            <td class="dist-table__cell" style="--w: 4">
+              <span class="dist-table__split">1–1</span>
+              <span class="dist-table__pct">52.00%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 6">
+              <span class="dist-table__split">2–0</span>
+              <span class="dist-table__pct">48.00%</span>
+            </td>
+            <td class="dist-table__cell dist-table__cell--empty">—</td>
+            <td class="dist-table__cell dist-table__cell--empty">—</td>
+          </tr>
+          <tr style="--r: 3">
+            <th scope="row">
+              <span class="dist-table__missing">3 cards</span>
+            </th>
+            <td class="dist-table__cell" style="--w: 3">
+              <span class="dist-table__split">2–1</span>
+              <span class="dist-table__pct">78.00%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 5">
+              <span class="dist-table__split">3–0</span>
+              <span class="dist-table__pct">22.00%</span>
+            </td>
+            <td class="dist-table__cell dist-table__cell--empty">—</td>
+            <td class="dist-table__cell dist-table__cell--empty">—</td>
+          </tr>
+          <tr style="--r: 2">
+            <th scope="row">
+              <span class="dist-table__missing">4 cards</span>
+            </th>
+            <td class="dist-table__cell" style="background: #ffe980">
+              <span class="dist-table__split">3–1</span>
+              <span class="dist-table__pct">49.74%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #ffec92">
+              <span class="dist-table__split">2–2</span>
+              <span class="dist-table__pct">40.70%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fff9df">
+              <span class="dist-table__split">4–0</span>
+              <span class="dist-table__pct">9.57%</span>
+            </td>
+            <td class="dist-table__cell dist-table__cell--empty">—</td>
+          </tr>
+          <tr style="--r: 1">
+            <th scope="row">
+              <span class="dist-table__missing">5 cards</span>
+            </th>
+            <td class="dist-table__cell dist-table__cell--hot">
+              <span class="dist-table__split">3–2</span>
+              <span class="dist-table__pct">67.83%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fef0ac">
+              <span class="dist-table__split">4–1</span>
+              <span class="dist-table__pct">28.26%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fffcf2">
+              <span class="dist-table__split">5–0</span>
+              <span class="dist-table__pct">3.91%</span>
+            </td>
+            <td class="dist-table__cell dist-table__cell--empty">—</td>
+          </tr>
+          <tr style="--r: 0">
+            <th scope="row">
+              <span class="dist-table__missing">6 cards</span>
+            </th>
+            <td class="dist-table__cell" style="background: #ffe982">
+              <span class="dist-table__split">4–2</span>
+              <span class="dist-table__pct">48.45%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #ffed9d">
+              <span class="dist-table__split">3–3</span>
+              <span class="dist-table__pct">35.53%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fef6cf">
+              <span class="dist-table__split">5–1</span>
+              <span class="dist-table__pct">14.53%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fffefa">
+              <span class="dist-table__split">6–0</span>
+              <span class="dist-table__pct">1.49%</span>
+            </td>
+          </tr>
+          <tr style="--r: 1">
+            <th scope="row">
+              <span class="dist-table__missing">7 cards</span>
+            </th>
+            <td class="dist-table__cell dist-table__cell--hot">
+              <span class="dist-table__split">4–3</span>
+              <span class="dist-table__pct">62.17%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #feefa7">
+              <span class="dist-table__split">5–2</span>
+              <span class="dist-table__pct">30.52%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fffbe9">
+              <span class="dist-table__split">6–1</span>
+              <span class="dist-table__pct">6.78%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fffffd">
+              <span class="dist-table__split">7–0</span>
+              <span class="dist-table__pct">0.52%</span>
+            </td>
+          </tr>
+          <tr style="--r: 2">
+            <th scope="row">
+              <span class="dist-table__missing">8 cards</span>
+            </th>
+            <td class="dist-table__cell" style="background: #ffea85">
+              <span class="dist-table__split">5–3</span>
+              <span class="dist-table__pct">47.12%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #feeea3">
+              <span class="dist-table__split">4–4</span>
+              <span class="dist-table__pct">32.72%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fef4c6">
+              <span class="dist-table__split">6–2</span>
+              <span class="dist-table__pct">17.14%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fffdf6">
+              <span class="dist-table__split">7–1</span>
+              <span class="dist-table__pct">2.86%</span>
+            </td>
+          </tr>
+          <tr style="--r: 3">
+            <th scope="row">
+              <span class="dist-table__missing">9 cards</span>
+            </th>
+            <td class="dist-table__cell dist-table__cell--hot">
+              <span class="dist-table__split">5–4</span>
+              <span class="dist-table__pct">58.90%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #feefa5">
+              <span class="dist-table__split">6–3</span>
+              <span class="dist-table__pct">31.41%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fff9e3">
+              <span class="dist-table__split">7–2</span>
+              <span class="dist-table__pct">8.57%</span>
+            </td>
+            <td class="dist-table__cell" style="background: #fffefb">
+              <span class="dist-table__split">8–1</span>
+              <span class="dist-table__pct">1.07%</span>
+            </td>
+          </tr>
+          <tr style="--r: 4">
+            <th scope="row">
+              <span class="dist-table__missing">10 cards</span>
+            </th>
+            <td class="dist-table__cell" style="--w: 4">
+              <span class="dist-table__split">6–4</span>
+              <span class="dist-table__pct">46.20%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 6">
+              <span class="dist-table__split">5–5</span>
+              <span class="dist-table__pct">31.18%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 8">
+              <span class="dist-table__split">7–3</span>
+              <span class="dist-table__pct">18.48%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 10">
+              <span class="dist-table__split">8–2</span>
+              <span class="dist-table__pct">3.78%</span>
+            </td>
+          </tr>
+          <tr style="--r: 5">
+            <th scope="row">
+              <span class="dist-table__missing">11 cards</span>
+            </th>
+            <td class="dist-table__cell" style="--w: 5">
+              <span class="dist-table__split">6–5</span>
+              <span class="dist-table__pct">57.17%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 7">
+              <span class="dist-table__split">7–4</span>
+              <span class="dist-table__pct">31.76%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 9">
+              <span class="dist-table__split">8–3</span>
+              <span class="dist-table__pct">9.53%</span>
+            </td>
+            <td class="dist-table__cell" style="--w: 11">
+              <span class="dist-table__split">9–2</span>
+              <span class="dist-table__pct">1.44%</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="signoff">
+  <p class="signoff__big">Count the cards you are missing.</p>
+  <p>Then remember: the most likely split is not the only split.</p>
+  <p>
+    <a class="button" href="{{ '/study/' | relative_url }}">← Back to the study hall</a>
+  </p>
+  <p class="signoff__suits" aria-hidden="true">
+    <span class="suit--black">♠</span> <span class="suit--red">♥</span>
+    <span class="suit--red">♦</span> <span class="suit--black">♣</span>
+  </p>
+</section>

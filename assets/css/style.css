@@ -758,7 +758,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Video intro
+   Video intro: /study/prep/
    -------------------------------------------------------------------------- */
 
 .video-list {
@@ -822,7 +822,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Night hiking almanac
+   Night hiking almanac: /night-hikes/
    -------------------------------------------------------------------------- */
 
 .night-hikes__rules {
@@ -1262,7 +1262,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Extra sky panels
+   Extra sky panels: /night-hikes/
    -------------------------------------------------------------------------- */
 
 .sky-grid {
@@ -1549,7 +1549,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Session notes
+   Session notes: /study/N/
    -------------------------------------------------------------------------- */
 
 .session .panel__body {
@@ -1746,7 +1746,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   PBN deal diagrams
+   PBN deal diagrams: /study/N/
    -------------------------------------------------------------------------- */
 
 .pbn-deal {
@@ -2378,7 +2378,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Study hall (/study/)
+   Study hall: /study/
    -------------------------------------------------------------------------- */
 
 .study-paths {
@@ -2505,7 +2505,93 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Movie nights
+   Suit distributions: /study/distr/
+   -------------------------------------------------------------------------- */
+
+.dist-table-wrap {
+  margin: 1.25rem 0 1rem;
+  overflow-x: auto;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 #c9b8a0;
+}
+
+.dist-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dist-table th,
+.dist-table td {
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #d9c9a8;
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dist-table thead th {
+  background: var(--ink);
+  color: var(--yellow);
+  border-color: #4a3b5e;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dist-table tbody th {
+  background: #2a1048;
+  color: var(--cream);
+  border-color: #4a3b5e;
+  font-family: var(--font-ui);
+  text-align: center;
+  opacity: calc(pow(0.9, var(--r, 0)));
+}
+
+.dist-table__missing {
+  display: block;
+  color: var(--yellow);
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+/* Rows for 4–9 missing cards use a probability tint: 50%+ share the hot
+   gold (#ffe97f); 0–20% fades from white to #fef2bd, and 20–50% blends from
+   #fef2bd to the hot gold. Rows 2–3 and 10–11 fade as 0.9^w, where --w counts
+   weighted steps from 4–2 (horizontal 2, vertical 1); row labels fade as
+   0.9^r from the 6-card row. */
+.dist-table tbody td.dist-table__cell {
+  opacity: calc(pow(0.9, var(--w, 0)));
+}
+
+.dist-table tbody td.dist-table__cell--hot {
+  background: #ffe97f;
+  opacity: 1;
+}
+
+.dist-table tbody td.dist-table__cell--empty {
+  color: #c9b8a0;
+  opacity: 0.5;
+}
+
+.dist-table__split {
+  margin-right: 0.3rem;
+  font-family: var(--font-ui);
+  font-weight: bold;
+}
+
+.dist-table__pct {
+  color: #5b1b6b;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* --------------------------------------------------------------------------
+   Movie nights: /movie-nights/
    -------------------------------------------------------------------------- */
 
 .movie-night__intro {
@@ -3445,7 +3531,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   Session comments
+   Session comments: /study/N/
    -------------------------------------------------------------------------- */
 
 .session__toolbar {
