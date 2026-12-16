@@ -1626,25 +1626,6 @@ main {
   margin-bottom: 0;
 }
 
-.session-note {
-  margin: 1.5rem 0;
-  padding: 1rem 1.1rem;
-  background: #fff9df;
-  border: 2px solid var(--ink);
-  border-left: 8px solid var(--orange);
-  box-shadow: 4px 4px 0 var(--shadow);
-}
-
-.session-note > :last-child {
-  margin-bottom: 0;
-}
-
-.session-note h3 {
-  margin-top: 0;
-  padding-bottom: 0.3rem;
-  border-bottom: 2px dotted #b9a98a;
-}
-
 .session table {
   width: 100%;
   border-collapse: collapse;
