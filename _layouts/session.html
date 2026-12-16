@@ -14,16 +14,14 @@ layout: default
   class="panel session"
   data-session-id="{{ session.session }}"
   data-session-date="{{ session.date | date: '%Y-%m-%d' }}"
-  data-comments="shown"
->
+  data-comments="shown">
   <div class="session__toolbar">
     <button
       class="session__comments-toggle"
       type="button"
       data-comments-toggle
       aria-pressed="true"
-      hidden
-    >
+      hidden>
       Show comments
     </button>
     <p class="session__comments-status" data-comments-status role="status"></p>

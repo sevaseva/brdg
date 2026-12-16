@@ -5,10 +5,7 @@ layout: null
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
   <head>
     {% if site.google_analytics %}
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"
-    ></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -46,9 +43,6 @@ layout: null
       <main id="main">{{ content }}</main>
     </div>
 
-    <script
-      src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ site.time | date: '%s' }}"
-      defer
-    ></script>
+    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>

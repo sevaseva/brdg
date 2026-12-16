@@ -2721,11 +2721,7 @@ main {
 
 .dist-legend__swatch--faded {
   background: #fff;
-  color: var(--ink);
-}
-
-.dist-legend__swatch--faded span {
-  opacity: 0.6561;
+  color: rgba(26, 16, 48, 0.6561);
 }
 
 /* Narrow screens turn each row into a card of ranked splits, so the first

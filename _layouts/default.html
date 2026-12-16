@@ -2,10 +2,7 @@
 <html lang="{{ site.lang | default: 'en' }}">
   <head>
     {% if site.google_analytics %}
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"
-    ></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -153,16 +150,10 @@
       </footer>
     </div>
 
-    <script
-      src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ site.time | date: '%s' }}"
-      defer
-    ></script>
+    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% for script in page.scripts %}
     <script src="{{ script | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% endfor %}
-    <script
-      src="{{ '/assets/js/retro.js' | relative_url }}?v={{ site.time | date: '%s' }}"
-      defer
-    ></script>
+    <script src="{{ '/assets/js/retro.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>
