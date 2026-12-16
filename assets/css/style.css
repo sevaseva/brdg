@@ -2679,6 +2679,170 @@ main {
   font-size: 0.85em;
 }
 
+.dist-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.9rem 0 0;
+  color: #4a3b5e;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.dist-legend + .dist-table-wrap {
+  margin-top: 0.75rem;
+}
+
+.dist-legend__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dist-legend__swatch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 1.15rem;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.dist-legend__swatch--hot {
+  background: #ffe97f;
+  color: var(--ink);
+}
+
+.dist-legend__swatch--faded {
+  background: #fff;
+  color: var(--ink);
+}
+
+.dist-legend__swatch--faded span {
+  opacity: 0.6561;
+}
+
+/* Narrow screens turn each row into a card of ranked splits, so the first
+   column stays attached to its probabilities and nothing scrolls sideways.
+   The highlighted backgrounds and opacity fades carry over unchanged. */
+@media screen and (max-width: 980px) {
+  .dist-table-wrap {
+    overflow: visible;
+    margin: 0.75rem 0 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .dist-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .dist-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .dist-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .dist-table tbody tr {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem 0.55rem 0.55rem;
+    background: #fff;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--shadow);
+  }
+
+  .dist-table tbody th {
+    padding: 0 0 0.35rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px dotted #b9a98a;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .dist-table__missing {
+    color: var(--ink);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .dist-table tbody td.dist-table__cell {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid #d9c9a8;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .dist-table tbody td.dist-table__cell::before {
+    color: #5b1b6b;
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .dist-table tbody td:nth-child(2)::before {
+    content: 'Most likely';
+  }
+
+  .dist-table tbody td:nth-child(3)::before {
+    content: '2nd';
+  }
+
+  .dist-table tbody td:nth-child(4)::before {
+    content: '3rd';
+  }
+
+  .dist-table tbody td:nth-child(5)::before {
+    content: '4th';
+  }
+
+  .dist-table tbody td.dist-table__cell--empty {
+    display: none;
+  }
+
+  .dist-table__split {
+    margin-right: 0;
+  }
+
+  .dist-table tbody td.dist-table__cell--hot .dist-table__pct {
+    font-size: 0.95rem;
+  }
+}
+
+@media screen and (min-width: 560px) and (max-width: 980px) {
+  .dist-table tbody {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* --------------------------------------------------------------------------
    Movie nights: /movie-nights/
    -------------------------------------------------------------------------- */
@@ -4337,7 +4501,16 @@ main {
   /* Session notes and the suit reference print as bare content: no site
      chrome, no panel frame, and no navigation. */
   body:is(.session-page, .distr-page)
-    :is(.topbar, .site-header, .site-footer, .skip-link, .session-nav, .signoff, .panel__buttons) {
+    :is(
+      .topbar,
+      .site-header,
+      .site-footer,
+      .skip-link,
+      .session-nav,
+      .signoff,
+      .panel__buttons,
+      .dist-legend
+    ) {
     display: none;
   }
 
